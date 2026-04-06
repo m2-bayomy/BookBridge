@@ -32,6 +32,24 @@ BookBridge is a responsive full-stack book marketplace and community web app bui
 - Add the two environment variables from `.env.example` to Vercel and local `.env.local`.
 - Optional: store listing images in Cloudinary and paste the resulting URLs into the listing form.
 
+## Quick free deployment checklist
+
+1. Create a free Supabase project.
+2. In Supabase SQL Editor, run `supabase/schema.sql`.
+3. Optional but recommended for testing: run `supabase/seed.sql`.
+4. In Supabase Authentication settings:
+   - Add your Vercel production URL to `Site URL` after you deploy.
+   - Add `https://YOUR-PROJECT.vercel.app/auth/callback` to redirect URLs if you later enable email confirmation or OAuth.
+   - For the smoothest temporary test deployment, disable email confirmation. If you leave it enabled, new users must confirm by email before logging in.
+5. Push this repo to GitHub.
+6. Import the repo into Vercel on the Hobby plan.
+7. Add these Vercel environment variables:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+8. Redeploy after saving the env vars.
+
+This setup keeps authentication, database reads and writes, chats, feed activity, and transactions working on free tiers.
+
 ## Local setup
 
 ```bash

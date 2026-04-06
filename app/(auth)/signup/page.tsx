@@ -16,14 +16,16 @@ export default function SignUpPage() {
     password: ''
   });
   const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     setLoading(true);
     setError(null);
+    setSuccess(null);
 
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email: form.email,
       password: form.password,
       options: {
@@ -39,6 +41,18 @@ export default function SignUpPage() {
 
     if (error) {
       setError(error.message);
+      return;
+    }
+
+    if (!data.session) {
+      setSuccess('Account created. Check your email to confirm your account, then log in.');
+      setForm({
+        fullName: '',
+        username: '',
+        city: '',
+        email: '',
+        password: ''
+      });
       return;
     }
 
@@ -61,6 +75,7 @@ export default function SignUpPage() {
         <input className="input" type="email" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
         <input className="input" type="password" placeholder="Password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required />
         {error ? <p className="text-sm text-red-600">{error}</p> : null}
+        {success ? <p className="text-sm text-green-700">{success}</p> : null}
         <button className="btn-primary w-full" disabled={loading}>{loading ? 'Creating account...' : 'Sign up'}</button>
         <p className="text-sm text-slate-600">Already have an account? <Link href="/login" className="text-brand">Log in</Link></p>
       </form>
